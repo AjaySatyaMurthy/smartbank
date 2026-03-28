@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartBank - Create Account</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="auth-page">
+    <div class="bg-grid"></div>
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+
+    <div class="lang-switcher">
+        <select id="langSelect" onchange="loadLanguage(this.value)">
+            <option value="en">EN</option>
+            <option value="te">TE</option>
+            <option value="hi">HI</option>
+        </select>
+    </div>
+
+    <div class="auth-wrapper">
+        <a href="/" class="auth-back">&larr; Back</a>
+        <div class="auth-container glass-card">
+            <div class="auth-header">
+                <div class="bank-logo-badge"><img src="/images/logo.svg" alt="SmartBank" width="40" height="40" style="border-radius:9px"></div>
+                <h1 data-i18n="register.title">Create Account</h1>
+                <p data-i18n="register.submit">Open your SmartBank account in 60 seconds</p>
+            </div>
+
+            <form id="registerForm">
+                <div class="form-group">
+                    <label data-i18n="register.name">Full Name</label>
+                    <input type="text" id="full_name" required placeholder="Enter your full name" data-i18n="register.name">
+                </div>
+                <div class="form-row-2">
+                    <div class="form-group">
+                        <label data-i18n="register.phone">Phone Number</label>
+                        <input type="tel" id="phone" required placeholder="10-digit mobile" maxlength="10" data-i18n="register.phone">
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="register.email">Email (Optional)</label>
+                        <input type="email" id="email" placeholder="you@email.com" data-i18n="register.email">
+                    </div>
+                </div>
+                <div class="form-row-2">
+                    <div class="form-group">
+                        <label data-i18n="register.password">Password</label>
+                        <input type="password" id="password" required placeholder="Min 6 characters" minlength="6" data-i18n="register.password">
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="register.confirm_password">Confirm Password</label>
+                        <input type="password" id="confirm_password" required placeholder="Re-enter password" data-i18n="register.confirm_password">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label data-i18n="register.address">Address</label>
+                    <textarea id="address" rows="2" placeholder="Your address (optional)" data-i18n="register.address"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" data-i18n="register.submit">Create Account</button>
+            </form>
+
+            <div class="auth-divider"><span>or</span></div>
+            <p class="auth-link"><a href="/login.html" data-i18n="register.login_link">Already have an account? <strong>Sign in</strong></a></p>
+        </div>
+    </div>
+
+    <script src="/js/app.js"></script>
+    <script src="/js/i18n.js"></script>
+    <script src="/js/voice.js"></script>
+    <script src="/js/auth.js"></script>
+</body>
+</html>

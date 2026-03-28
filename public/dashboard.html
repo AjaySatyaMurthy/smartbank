@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartBank - Dashboard</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="dashboard-page">
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-logo">
+                <img src="/images/logo.svg" alt="SmartBank" width="30" height="30" style="border-radius:7px;flex-shrink:0">
+                <span>SmartBank</span>
+            </div>
+            <div class="user-info">
+                <p id="welcomeMsg"></p>
+                <p id="accountNum" class="account-num"></p>
+            </div>
+        </div>
+        <ul class="nav-menu">
+            <li><a href="#" data-section="overview" class="nav-link active"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><span data-i18n="nav.overview">Overview</span></a></li>
+            <li><a href="#" data-section="balance" class="nav-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg><span data-i18n="nav.balance">Balance</span></a></li>
+            <li><a href="#" data-section="deposit" class="nav-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg><span data-i18n="nav.deposit">Deposits</span></a></li>
+            <li><a href="#" data-section="transfer" class="nav-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17l-4-4 4-4M17 7l4 4-4 4"/><path d="M3 13h13M8 11h13"/></svg><span data-i18n="nav.transfer">Transfer</span></a></li>
+            <li><a href="#" data-section="gold" class="nav-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg><span data-i18n="nav.gold">Gold</span></a></li>
+            <li><a href="#" data-section="loans" class="nav-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h18v18H3z"/><path d="M3 9h18M9 21V9"/></svg><span data-i18n="nav.loans">Loans</span></a></li>
+            <li><a href="#" data-section="services" class="nav-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg><span data-i18n="nav.services">Services</span></a></li>
+            <li><a href="#" data-section="history" class="nav-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg><span data-i18n="nav.history">History</span></a></li>
+            <li><a href="#" data-section="profile" class="nav-link"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span data-i18n="nav.profile">Profile</span></a></li>
+            <li><a href="#" id="logoutBtn" class="nav-link logout"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg><span data-i18n="nav.logout">Logout</span></a></li>
+        </ul>
+        <div class="sidebar-footer">
+            <select id="langSelect" onchange="loadLanguage(this.value);loadDashboard();">
+                <option value="en">English</option>
+                <option value="te">Telugu</option>
+                <option value="hi">Hindi</option>
+            </select>
+        </div>
+    </nav>
+
+    <div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+    <button class="menu-toggle" id="menuToggle">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+    </button>
+
+    <main class="content" id="mainContent">
+        <!-- Overview -->
+        <section id="sec-overview" class="section active">
+            <div class="section-top">
+                <div>
+                    <h2 data-i18n="nav.overview">Overview</h2>
+                    <p class="last-login-info" id="lastLoginInfo"></p>
+                </div>
+                <div class="quick-actions-bar">
+                    <button class="quick-action-btn" onclick="document.querySelector('[data-section=transfer]').click()">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17l-4-4 4-4M17 7l4 4-4 4"/><path d="M3 13h13M8 11h13"/></svg> Send
+                    </button>
+                    <button class="quick-action-btn" onclick="document.querySelector('[data-section=balance]').click()">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg> Balance
+                    </button>
+                    <button class="quick-action-btn" onclick="document.querySelector('[data-section=history]').click()">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> History
+                    </button>
+                </div>
+            </div>
+            <div class="overview-cards" id="overviewCards">
+                <div class="overview-card">
+                    <div class="ov-icon ov-icon-balance"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></div>
+                    <div class="ov-info">
+                        <span class="ov-label" data-i18n="overview.total_balance">Total Balance</span>
+                        <span class="ov-value" id="ovBalance">₹0.00</span>
+                    </div>
+                </div>
+                <div class="overview-card">
+                    <div class="ov-icon ov-icon-income"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></div>
+                    <div class="ov-info">
+                        <span class="ov-label" data-i18n="overview.monthly_income">Monthly Income</span>
+                        <span class="ov-value" id="ovIncome">₹0.00</span>
+                    </div>
+                </div>
+                <div class="overview-card">
+                    <div class="ov-icon ov-icon-expense"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 18 13.5 8.5 8.5 13.5 1 6"/><polyline points="17 18 23 18 23 12"/></svg></div>
+                    <div class="ov-info">
+                        <span class="ov-label" data-i18n="overview.monthly_expense">Monthly Expense</span>
+                        <span class="ov-value" id="ovExpense">₹0.00</span>
+                    </div>
+                </div>
+                <div class="overview-card">
+                    <div class="ov-icon ov-icon-loans"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h18v18H3z"/><path d="M3 9h18M9 21V9"/></svg></div>
+                    <div class="ov-info">
+                        <span class="ov-label" data-i18n="overview.active_loans">Active Loans</span>
+                        <span class="ov-value" id="ovLoans">0</span>
+                    </div>
+                </div>
+            </div>
+            <div class="overview-row">
+                <div class="chart-container glass-card">
+                    <div class="card-header">
+                        <h3 data-i18n="overview.monthly_chart">Monthly Transactions</h3>
+                        <div class="chart-legend"><span class="legend-item"><span class="legend-dot dot-credit"></span> Credit</span><span class="legend-item"><span class="legend-dot dot-debit"></span> Debit</span></div>
+                    </div>
+                    <div class="bar-chart" id="barChart"></div>
+                    <div class="chart-labels" id="chartLabels"></div>
+                </div>
+                <div class="recent-tx-container glass-card">
+                    <div class="card-header"><h3 data-i18n="overview.recent_tx">Recent Transactions</h3></div>
+                    <div id="recentTxList" class="recent-tx-list"></div>
+                </div>
+            </div>
+
+            <!-- Extra info row -->
+            <div class="overview-extra-row">
+                <!-- Account Health -->
+                <div class="glass-card ov-extra-card">
+                    <div class="card-header"><h3>Account Health</h3></div>
+                    <div class="health-score-wrap">
+                        <div class="health-ring" id="healthRing">
+                            <svg viewBox="0 0 80 80" width="80" height="80">
+                                <circle cx="40" cy="40" r="32" fill="none" stroke="var(--border)" stroke-width="8"/>
+                                <circle cx="40" cy="40" r="32" fill="none" stroke="url(#hg)" stroke-width="8" stroke-linecap="round"
+                                    stroke-dasharray="201" stroke-dashoffset="201" id="healthArc"
+                                    style="transition:stroke-dashoffset 1s ease;transform:rotate(-90deg);transform-origin:center"/>
+                                <defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#06b6d4"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs>
+                            </svg>
+                            <span class="health-pct" id="healthPct">0%</span>
+                        </div>
+                        <div class="health-factors" id="healthFactors"></div>
+                    </div>
+                </div>
+
+                <!-- Deposits Summary -->
+                <div class="glass-card ov-extra-card">
+                    <div class="card-header"><h3>Deposits Summary</h3></div>
+                    <div id="ovDepositSummary" class="ov-summary-list"></div>
+                </div>
+
+                <!-- Loan EMI Due -->
+                <div class="glass-card ov-extra-card">
+                    <div class="card-header"><h3>Loans & EMI</h3></div>
+                    <div id="ovLoanSummary" class="ov-summary-list"></div>
+                </div>
+
+                <!-- Gold Portfolio -->
+                <div class="glass-card ov-extra-card">
+                    <div class="card-header"><h3>Gold Portfolio</h3></div>
+                    <div id="ovGoldSummary" class="ov-summary-list"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Balance -->
+        <section id="sec-balance" class="section">
+            <div class="section-header-row">
+                <h2 data-i18n="balance.title">Balance Enquiry</h2>
+                <button class="btn btn-ghost refresh-btn" onclick="this.classList.add('spinning');loadBalance().finally(()=>this.classList.remove('spinning'))">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"/></svg>
+                    Refresh
+                </button>
+            </div>
+            <p class="last-updated" id="balanceTimestamp"></p>
+            <div class="account-display glass-card" id="accountDisplay">
+                <div class="account-display-row">
+                    <span class="account-label">Account Number</span>
+                    <span class="account-masked" id="maskedAccount">**** **** ****</span>
+                    <button class="btn-link btn-small-link" id="toggleMaskBtn" onclick="toggleAccountMask()">Show</button>
+                    <button class="btn-link btn-small-link" onclick="copyAccountNumber()">Copy</button>
+                    <button class="btn-link btn-small-link" onclick="shareAccountDetails()">Share</button>
+                </div>
+            </div>
+            <div id="balanceCards" class="card-grid"></div>
+            <h3>Mini Statement (Last 5 Transactions)</h3>
+            <div id="miniStatement" class="table-container"></div>
+        </section>
+
+        <!-- Deposits -->
+        <section id="sec-deposit" class="section">
+            <h2 data-i18n="deposit.title">Deposits</h2>
+            <div class="sub-tabs">
+                <button class="sub-tab active" onclick="switchDepositTab('cash')">Cash Deposit</button>
+                <button class="sub-tab" onclick="switchDepositTab('fd')">Fixed Deposit</button>
+                <button class="sub-tab" onclick="switchDepositTab('rd')">Recurring Deposit</button>
+            </div>
+            <div id="depositTab-cash" class="deposit-tab active">
+                <form id="depositForm" class="form-card glass-card">
+                    <div class="form-group">
+                        <label data-i18n="deposit.amount">Amount (₹)</label>
+                        <input type="number" id="depositAmount" min="1" step="0.01" required placeholder="Enter amount">
+                    </div>
+                    <div class="quick-amounts">
+                        <button type="button" class="chip" onclick="setAmount('depositAmount',500)">₹500</button>
+                        <button type="button" class="chip" onclick="setAmount('depositAmount',1000)">₹1,000</button>
+                        <button type="button" class="chip" onclick="setAmount('depositAmount',2000)">₹2,000</button>
+                        <button type="button" class="chip" onclick="setAmount('depositAmount',5000)">₹5,000</button>
+                    </div>
+                    <button type="submit" class="btn btn-primary" data-i18n="deposit.submit">Deposit</button>
+                </form>
+            </div>
+            <div id="depositTab-fd" class="deposit-tab">
+                <form id="fdForm" class="form-card glass-card">
+                    <div class="form-group">
+                        <label>Deposit Amount (₹)</label>
+                        <input type="number" id="fdAmount" min="1000" step="100" required placeholder="Min ₹1,000">
+                    </div>
+                    <div class="form-group">
+                        <label>Tenure</label>
+                        <select id="fdTenure">
+                            <option value="6">6 Months (5.5%)</option>
+                            <option value="12" selected>12 Months (6.5%)</option>
+                            <option value="24">24 Months (7.0%)</option>
+                            <option value="36">36 Months (7.25%)</option>
+                            <option value="60">60 Months (7.5%)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Nominee Name (Optional)</label>
+                        <input type="text" id="fdNominee" placeholder="Enter nominee name">
+                    </div>
+                    <div class="fd-preview" id="fdPreview" style="display:none">
+                        <div class="fd-row"><span>Interest Rate</span><strong id="fdRate"></strong></div>
+                        <div class="fd-row"><span>Maturity Value</span><strong id="fdMaturity"></strong></div>
+                        <div class="fd-row"><span>Interest Earned</span><strong id="fdInterest" class="amount-credit"></strong></div>
+                    </div>
+                    <button type="button" class="btn btn-ghost" style="width:100%;margin-bottom:.5rem" onclick="calcFD()">Calculate</button>
+                    <button type="submit" class="btn btn-primary">Create Fixed Deposit</button>
+                </form>
+            </div>
+            <div id="depositTab-rd" class="deposit-tab">
+                <form id="rdForm" class="form-card glass-card">
+                    <div class="form-group">
+                        <label>Monthly Amount (₹)</label>
+                        <input type="number" id="rdAmount" min="100" step="50" required placeholder="Min ₹100/month">
+                    </div>
+                    <div class="form-group">
+                        <label>Tenure (Months)</label>
+                        <input type="number" id="rdTenure" min="6" max="120" value="12" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Nominee Name (Optional)</label>
+                        <input type="text" id="rdNominee" placeholder="Enter nominee name">
+                    </div>
+                    <label class="checkbox-label"><input type="checkbox" id="rdAutoDebit"> Enable auto-debit monthly</label>
+                    <div class="form-note">Interest Rate: 6.0% p.a. | Min tenure: 6 months</div>
+                    <button type="submit" class="btn btn-primary">Create Recurring Deposit</button>
+                </form>
+            </div>
+            <h3>Your Deposits (FD/RD)</h3>
+            <div id="fdList" class="table-container"></div>
+        </section>
+
+        <!-- Transfer -->
+        <section id="sec-transfer" class="section">
+            <h2 data-i18n="transfer.title">Fund Transfer</h2>
+            <div id="transferFormWrap">
+                <div class="saved-beneficiaries" id="savedBeneficiaries" style="display:none">
+                    <h4>Saved Beneficiaries</h4>
+                    <div class="beneficiary-chips" id="beneficiaryChips"></div>
+                </div>
+                <form id="transferForm" class="form-card glass-card">
+                    <div class="form-group">
+                        <label data-i18n="transfer.to">Recipient Account</label>
+                        <input type="text" id="transferTo" required maxlength="12" placeholder="12-digit account number">
+                        <span class="field-hint" id="transferToHint"></span>
+                    </div>
+                    <div class="form-row-2">
+                        <div class="form-group">
+                            <label data-i18n="transfer.beneficiary_name">Beneficiary Name</label>
+                            <input type="text" id="transferName" placeholder="Name">
+                        </div>
+                        <div class="form-group">
+                            <label>IFSC Code</label>
+                            <input type="text" id="transferIFSC" maxlength="11" placeholder="SBIN0001234" style="text-transform:uppercase">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Transfer Mode</label>
+                        <div class="transfer-mode-selector">
+                            <label class="mode-option active"><input type="radio" name="transferMode" value="IMPS" checked><span>IMPS</span><small>Instant</small></label>
+                            <label class="mode-option"><input type="radio" name="transferMode" value="NEFT"><span>NEFT</span><small>2-4 hrs</small></label>
+                            <label class="mode-option"><input type="radio" name="transferMode" value="RTGS"><span>RTGS</span><small>30 min</small></label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="transfer.amount">Amount (₹)</label>
+                        <input type="number" id="transferAmount" min="1" step="0.01" required placeholder="Enter amount">
+                        <span class="field-hint" id="transferAmtHint"></span>
+                    </div>
+                    <div class="quick-amounts">
+                        <button type="button" class="chip" onclick="setAmount('transferAmount',500)">₹500</button>
+                        <button type="button" class="chip" onclick="setAmount('transferAmount',1000)">₹1K</button>
+                        <button type="button" class="chip" onclick="setAmount('transferAmount',2000)">₹2K</button>
+                        <button type="button" class="chip" onclick="setAmount('transferAmount',5000)">₹5K</button>
+                        <button type="button" class="chip" onclick="setAmount('transferAmount',10000)">₹10K</button>
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="transfer.remarks">Remarks</label>
+                        <input type="text" id="transferRemarks" placeholder="Optional note">
+                    </div>
+                    <label class="checkbox-label"><input type="checkbox" id="saveBeneficiary"> Save beneficiary</label>
+                    <button type="submit" class="btn btn-primary" id="transferBtn" data-i18n="transfer.submit">Transfer Funds</button>
+                </form>
+            </div>
+            <div id="transferOtpWrap" class="form-card glass-card" style="display:none;max-width:500px;text-align:center">
+                <h3>Verify Transfer</h3>
+                <p class="modal-subtitle" id="transferOtpInfo">Enter OTP sent to your registered mobile</p>
+                <div class="otp-boxes" style="justify-content:center;margin:1.5rem 0">
+                    <input type="text" class="otp-box transfer-otp-box" maxlength="1" data-idx="0">
+                    <input type="text" class="otp-box transfer-otp-box" maxlength="1" data-idx="1">
+                    <input type="text" class="otp-box transfer-otp-box" maxlength="1" data-idx="2">
+                    <input type="text" class="otp-box transfer-otp-box" maxlength="1" data-idx="3">
+                    <input type="text" class="otp-box transfer-otp-box" maxlength="1" data-idx="4">
+                    <input type="text" class="otp-box transfer-otp-box" maxlength="1" data-idx="5">
+                </div>
+                <div class="otp-display-note" id="transferOtpDemo" style="display:none"></div>
+                <div style="display:flex;gap:.5rem;margin-top:1rem">
+                    <button class="btn btn-primary" style="flex:1" onclick="confirmTransferOtp()">Confirm</button>
+                    <button class="btn btn-ghost" onclick="cancelTransferOtp()">Cancel</button>
+                </div>
+            </div>
+            <div id="transferSuccess" class="success-screen" style="display:none">
+                <div class="success-anim"><svg width="64" height="64" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="none" stroke="url(#sg2)" stroke-width="3" class="success-circle"/><path d="M20 33l8 8 16-16" fill="none" stroke="url(#sg2)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="success-check"/><defs><linearGradient id="sg2" x1="0" y1="0" x2="64" y2="64"><stop stop-color="#06b6d4"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs></svg></div>
+                <h3>Transfer Successful!</h3>
+                <div class="success-details glass-card">
+                    <div class="success-row"><span>Amount</span><strong id="txSuccessAmt"></strong></div>
+                    <div class="success-row"><span>To Account</span><strong id="txSuccessTo"></strong></div>
+                    <div class="success-row"><span>Beneficiary</span><strong id="txSuccessName"></strong></div>
+                    <div class="success-row"><span>Mode</span><strong id="txSuccessMode"></strong></div>
+                    <div class="success-row"><span>Transaction ID</span><strong id="txSuccessId" class="tx-id"></strong></div>
+                    <div class="success-row"><span>Date & Time</span><strong id="txSuccessDate"></strong></div>
+                    <div class="success-row"><span>New Balance</span><strong id="txSuccessBalance"></strong></div>
+                </div>
+                <button class="btn btn-primary" style="width:auto;padding:.7rem 2rem" onclick="resetTransferForm()">New Transfer</button>
+            </div>
+            <div id="transferFailure" class="form-card glass-card" style="display:none;max-width:500px;text-align:center">
+                <div style="font-size:3rem;margin-bottom:.5rem;color:var(--danger)">&#10007;</div>
+                <h3 style="color:var(--danger)">Transfer Failed</h3>
+                <p id="transferFailureMsg" style="color:var(--text-muted);margin:1rem 0"></p>
+                <div style="display:flex;gap:.5rem">
+                    <button class="btn btn-primary" style="flex:1" onclick="retryTransfer()">Retry</button>
+                    <button class="btn btn-ghost" onclick="resetTransferForm()">Cancel</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gold -->
+        <section id="sec-gold" class="section">
+            <h2 data-i18n="gold.title">Gold Deposit</h2>
+            <form id="goldForm" class="form-card glass-card">
+                <div class="gold-rates" id="goldRates"></div>
+                <div class="form-row-2">
+                    <div class="form-group">
+                        <label data-i18n="gold.weight">Weight (grams)</label>
+                        <input type="number" id="goldWeight" min="0.1" step="0.001" required placeholder="Weight" oninput="estimateGold()">
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="gold.purity">Purity</label>
+                        <select id="goldPurity" onchange="estimateGold()">
+                            <option value="24">24 Carat</option>
+                            <option value="22">22 Carat</option>
+                            <option value="18">18 Carat</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="gold-estimate" id="goldEstimate" style="display:none">
+                    <span>Estimated Value:</span>
+                    <strong id="goldEstValue"></strong>
+                </div>
+                <button type="submit" class="btn btn-primary" data-i18n="gold.submit">Deposit Gold</button>
+            </form>
+            <div class="gold-summary" id="goldSummary" style="display:none">
+                <div class="overview-cards" style="grid-template-columns:repeat(2,1fr);margin:1.25rem 0">
+                    <div class="overview-card"><div class="ov-icon ov-icon-balance"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div><div class="ov-info"><span class="ov-label">Total Gold</span><span class="ov-value" id="goldTotalWeight">0g</span></div></div>
+                    <div class="overview-card"><div class="ov-icon ov-icon-income"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div><div class="ov-info"><span class="ov-label">Total Value</span><span class="ov-value" id="goldTotalValue">₹0</span></div></div>
+                </div>
+            </div>
+            <h3 data-i18n="gold.deposits">Your Gold Deposits</h3>
+            <div id="goldList" class="table-container"></div>
+        </section>
+
+        <!-- Loans -->
+        <section id="sec-loans" class="section">
+            <h2 data-i18n="loans.title">Loan Management</h2>
+
+            <!-- CIBIL Check Card -->
+            <div class="cibil-banner glass-card">
+                <div class="cibil-left">
+                    <div class="cibil-icon">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+                    </div>
+                    <div>
+                        <div class="cibil-title">CIBIL Credit Score</div>
+                        <div class="cibil-sub">Check your credit score before applying for a loan</div>
+                    </div>
+                </div>
+                <button class="btn btn-ghost" onclick="checkCibil()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+                    Check Score
+                </button>
+            </div>
+
+            <!-- CIBIL Modal -->
+            <div id="cibilModal" class="modal" style="display:none">
+                <div class="modal-content glass-card" style="max-width:420px;text-align:center">
+                    <span class="modal-close" onclick="document.getElementById('cibilModal').style.display='none'">&times;</span>
+                    <h3>Your CIBIL Score</h3>
+                    <p class="modal-subtitle">Based on your transaction & repayment history</p>
+                    <div class="cibil-gauge-wrap">
+                        <svg class="cibil-gauge" viewBox="0 0 200 120" width="200" height="120">
+                            <path d="M20 100 A80 80 0 0 1 180 100" fill="none" stroke="var(--border)" stroke-width="16" stroke-linecap="round"/>
+                            <path id="cibilArc" d="M20 100 A80 80 0 0 1 180 100" fill="none" stroke="url(#cibilGrad)" stroke-width="16" stroke-linecap="round" stroke-dasharray="251" stroke-dashoffset="251" style="transition:stroke-dashoffset 1.2s cubic-bezier(.4,0,.2,1)"/>
+                            <defs>
+                                <linearGradient id="cibilGrad" x1="0" y1="0" x2="1" y2="0">
+                                    <stop offset="0%" stop-color="#ef4444"/>
+                                    <stop offset="50%" stop-color="#f59e0b"/>
+                                    <stop offset="100%" stop-color="#10b981"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                        <div class="cibil-score-val" id="cibilScoreVal">--</div>
+                        <div class="cibil-score-label" id="cibilScoreLabel">Calculating...</div>
+                    </div>
+                    <div class="cibil-ranges">
+                        <div class="cibil-range"><span class="cr-dot" style="background:#ef4444"></span><span>300–549 Poor</span></div>
+                        <div class="cibil-range"><span class="cr-dot" style="background:#f59e0b"></span><span>550–699 Fair</span></div>
+                        <div class="cibil-range"><span class="cr-dot" style="background:#10b981"></span><span>700–900 Excellent</span></div>
+                    </div>
+                    <div class="cibil-factors" id="cibilFactors"></div>
+                </div>
+            </div>
+
+            <form id="loanForm" class="form-card glass-card">
+                <div class="form-row-2">
+                    <div class="form-group">
+                        <label data-i18n="loans.type">Loan Type</label>
+                        <select id="loanType" onchange="showLoanRate();calcEmiPreview()">
+                            <option value="agriculture">Agriculture</option>
+                            <option value="personal">Personal</option>
+                            <option value="gold">Gold Loan</option>
+                            <option value="home">Home Loan</option>
+                        </select>
+                    </div>
+                    <div class="form-group" style="display:flex;align-items:flex-end">
+                        <div class="loan-rate-info" id="loanRateInfo">Interest: <strong>4.0%</strong> p.a.</div>
+                    </div>
+                </div>
+                <div class="form-row-2">
+                    <div class="form-group">
+                        <label data-i18n="loans.amount">Loan Amount (₹)</label>
+                        <input type="number" id="loanAmount" min="1000" step="100" required placeholder="Amount" oninput="calcEmiPreview()">
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="loans.tenure">Tenure (Months)</label>
+                        <input type="number" id="loanTenure" min="1" max="360" required placeholder="Months" oninput="calcEmiPreview()">
+                    </div>
+                </div>
+                <div class="emi-preview" id="emiPreview" style="display:none">
+                    <h4>EMI Preview</h4>
+                    <div class="fd-row"><span>Monthly EMI</span><strong id="previewEmi"></strong></div>
+                    <div class="fd-row"><span>Total Interest</span><strong id="previewInterest" class="amount-debit"></strong></div>
+                    <div class="fd-row"><span>Total Payable</span><strong id="previewTotal"></strong></div>
+                </div>
+                <button type="submit" class="btn btn-primary" data-i18n="loans.apply">Apply for Loan</button>
+            </form>
+            <h3 data-i18n="loans.your_loans">Your Loans</h3>
+            <div id="loanList" class="table-container"></div>
+            <div id="emiModal" class="modal" style="display:none">
+                <div class="modal-content modal-wide glass-card">
+                    <span class="modal-close" onclick="closeEmiModal()">&times;</span>
+                    <h3>EMI Schedule</h3>
+                    <p class="modal-subtitle" id="emiModalSubtitle"></p>
+                    <div id="emiSchedule" class="table-container"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services -->
+        <section id="sec-services" class="section">
+            <h2 data-i18n="services.title">Bank Services</h2>
+            <div class="services-grid">
+                <div class="service-card glass-card" onclick="showKycModal()"><div class="service-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg></div><span>KYC Update</span></div>
+                <div class="service-card glass-card" onclick="showPanModal()"><div class="service-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></div><span>PAN Linking</span></div>
+                <div class="service-card glass-card" onclick="showAadhaarModal()"><div class="service-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div><span>Aadhaar Link</span></div>
+                <div class="service-card glass-card" onclick="submitService('atm_card')"><div class="service-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="16" cy="12" r="2"/></svg></div><span>ATM Card</span></div>
+                <div class="service-card glass-card" onclick="openStatement()"><div class="service-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg></div><span>Statement</span></div>
+                <div class="service-card glass-card" onclick="submitService('passbook_update')"><div class="service-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg></div><span>Passbook</span></div>
+                <div class="service-card glass-card" onclick="submitService('cheque_book')"><div class="service-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg></div><span>Cheque Book</span></div>
+                <div class="service-card glass-card" onclick="showServiceForm('bill_payment')"><div class="service-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div><span>Bill Pay</span></div>
+                <div class="service-card glass-card" onclick="showComplaintModal()"><div class="service-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div><span>Complaint</span></div>
+            </div>
+
+            <div id="serviceModal" class="modal" style="display:none"><div class="modal-content glass-card"><span class="modal-close" onclick="closeServiceModal()">&times;</span><h3 id="serviceModalTitle"></h3><p class="modal-subtitle">Processed within 24-48 hours</p><form id="serviceForm"><input type="hidden" id="serviceType"><div class="form-group"><label id="serviceLabel">Details</label><textarea id="serviceDetails" rows="3"></textarea></div><button type="submit" class="btn btn-primary">Submit</button></form></div></div>
+            <!-- KYC Modal -->
+            <div id="kycModal" class="modal" style="display:none">
+                <div class="modal-content glass-card" style="max-width:480px">
+                    <span class="modal-close" onclick="closeKycModal()">&times;</span>
+                    <h3>KYC Update</h3>
+                    <p class="modal-subtitle">Choose a document to verify your identity</p>
+
+                    <div class="form-group">
+                        <label>Document Type</label>
+                        <select id="kycDocSelect" onchange="selectKycDoc(this.value)">
+                            <option value="aadhaar">Aadhaar Card</option>
+                            <option value="pan">PAN Card</option>
+                            <option value="passport">Passport</option>
+                            <option value="voter">Voter ID</option>
+                            <option value="driving">Driving Licence</option>
+                        </select>
+                    </div>
+
+                    <form id="kycForm" onsubmit="submitKyc(event)">
+                        <input type="hidden" id="kycDocType" value="aadhaar">
+                        <div id="kycFields"></div>
+                        <div class="form-note" id="kycNote"></div>
+                        <button type="submit" class="btn btn-primary" style="margin-top:1rem">Submit KYC &rarr;</button>
+                    </form>
+                </div>
+            </div>
+
+            <div id="panModal" class="modal" style="display:none"><div class="modal-content glass-card"><span class="modal-close" onclick="closePanModal()">&times;</span><h3>PAN Card Linking</h3><p class="modal-subtitle">Processed within 24-48 hours</p><form id="panForm"><div class="form-group"><label>PAN Number</label><input type="text" id="panNumber" required maxlength="10" placeholder="ABCDE1234F" style="text-transform:uppercase"></div><div class="form-group"><label>Date of Birth</label><input type="date" id="panDob" required></div><div class="form-group"><label>Full Name (as on PAN)</label><input type="text" id="panFullName" required placeholder="Name as on PAN"></div><button type="submit" class="btn btn-primary">Submit</button></form></div></div>
+            <div id="aadhaarModal" class="modal" style="display:none"><div class="modal-content glass-card"><span class="modal-close" onclick="closeAadhaarModal()">&times;</span><h3>Aadhaar Linking</h3><p class="modal-subtitle">Processed within 24-48 hours</p><form id="aadhaarForm"><div class="form-group"><label>Aadhaar Number</label><input type="text" id="aadhaarNumber" required maxlength="14" placeholder="XXXX XXXX XXXX"></div><div class="form-group"><label>Registered Mobile</label><input type="tel" id="aadhaarMobile" placeholder="10-digit mobile" maxlength="10"></div><button type="submit" class="btn btn-primary">Submit</button></form></div></div>
+            <div id="complaintModal" class="modal" style="display:none"><div class="modal-content glass-card"><span class="modal-close" onclick="closeComplaintModal()">&times;</span><h3>Complaint / Grievance</h3><p class="modal-subtitle">Assigned a tracking ID</p><form id="complaintForm"><div class="form-group"><label>Category</label><select id="complaintCategory" required><option value="">Select</option><option value="transaction">Transaction</option><option value="account">Account</option><option value="loan">Loan</option><option value="card">ATM/Card</option><option value="service">Service</option><option value="other">Other</option></select></div><div class="form-group"><label>Describe</label><textarea id="complaintText" rows="4" required placeholder="Describe your issue..."></textarea></div><div class="form-group"><label>Contact Number</label><input type="tel" id="complaintPhone" placeholder="Mobile for callback"></div><button type="submit" class="btn btn-primary">Submit</button></form></div></div>
+            <div id="statementModal" class="modal" style="display:none"><div class="modal-content modal-wide glass-card"><span class="modal-close" onclick="closeStatementModal()">&times;</span><h3>Bank Statement</h3><div class="form-row" style="gap:.5rem;margin-bottom:1rem"><input type="date" id="stmtFrom"><input type="date" id="stmtTo"><button class="btn btn-ghost" onclick="fetchStatement()">Get</button><button class="btn btn-ghost" onclick="printStatement()">Print</button></div><div id="statementContent" class="table-container"></div></div></div>
+
+            <h3>Your Service Requests</h3>
+            <div id="serviceList" class="table-container"></div>
+        </section>
+
+        <!-- History -->
+        <section id="sec-history" class="section">
+            <h2 data-i18n="history.title">Transaction History</h2>
+            <div class="history-filters">
+                <input type="text" id="historySearch" placeholder="Search..." class="filter-input" oninput="filterHistory()">
+                <select id="historyTypeFilter" class="filter-select" onchange="filterHistory()">
+                    <option value="">All Types</option>
+                    <option value="deposit">Deposit</option>
+                    <option value="transfer_out">Transfer Out</option>
+                    <option value="transfer_in">Transfer In</option>
+                    <option value="loan_payment">Loan Payment</option>
+                    <option value="fd_deposit">FD Deposit</option>
+                </select>
+                <select id="historySortOrder" class="filter-select" onchange="filterHistory()">
+                    <option value="latest">Latest</option>
+                    <option value="oldest">Oldest</option>
+                </select>
+                <input type="date" id="historyFromDate" class="filter-input" onchange="filterHistory()">
+                <input type="date" id="historyToDate" class="filter-input" onchange="filterHistory()">
+                <button class="btn btn-ghost" onclick="exportHistory()">CSV</button>
+                <button class="btn btn-ghost" onclick="exportHistoryPDF()">PDF</button>
+            </div>
+            <div id="historyTable" class="table-container"></div>
+            <div class="pagination" id="historyPagination"></div>
+        </section>
+
+        <div id="txDetailModal" class="modal" style="display:none"><div class="modal-content glass-card"><span class="modal-close" onclick="closeTxDetail()">&times;</span><h3>Transaction Details</h3><div id="txDetailBody" class="tx-detail-body"></div></div></div>
+
+        <!-- Profile -->
+        <section id="sec-profile" class="section">
+            <h2 data-i18n="profile.title">My Profile</h2>
+            <div class="profile-card-landscape glass-card" id="profileCard">
+                <div class="profile-landscape-left">
+                    <div class="profile-avatar-wrapper" style="margin-bottom:0">
+                        <div class="profile-avatar profile-avatar-lg" id="profileAvatar"><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" opacity=".4"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+                        <label class="profile-photo-upload" for="profilePhotoInput" title="Upload photo"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg></label>
+                        <input type="file" id="profilePhotoInput" accept="image/*" style="display:none" onchange="uploadProfilePhoto(this)">
+                    </div>
+                    <div id="profileNameBadge" style="text-align:center;margin-top:.75rem">
+                        <div style="font-weight:700;font-size:1rem" id="profileNameDisplay"></div>
+                        <div style="font-size:.75rem;color:var(--text-muted);margin-top:.2rem" id="profileAccDisplay"></div>
+                    </div>
+                    <div style="display:flex;flex-direction:column;gap:.5rem;margin-top:1.25rem;width:100%">
+                        <button class="btn btn-ghost" style="width:100%" onclick="toggleProfileEdit()">Edit Profile</button>
+                        <button class="btn btn-ghost" style="width:100%" onclick="togglePasswordChange()">Change Password</button>
+                    </div>
+                </div>
+                <div class="profile-landscape-right">
+                    <div class="profile-details-grid" id="profileDetails"></div>
+                </div>
+            </div>
+            <div class="profile-card glass-card" id="profileEditCard" style="display:none">
+                <h3>Edit Profile</h3>
+                <form id="profileEditForm">
+                    <div class="form-row-2">
+                        <div class="form-group"><label>Full Name</label><input type="text" id="editName" required></div>
+                        <div class="form-group"><label>Email</label><input type="email" id="editEmail" placeholder="Optional"></div>
+                    </div>
+                    <div class="form-row-2">
+                        <div class="form-group"><label>Date of Birth</label><input type="date" id="editDob"></div>
+                        <div class="form-group"><label>Language</label><select id="editLang"><option value="en">English</option><option value="te">Telugu</option><option value="hi">Hindi</option></select></div>
+                    </div>
+                    <div class="form-group"><label>Address</label><textarea id="editAddress" rows="2"></textarea></div>
+                    <div style="display:flex;gap:.5rem">
+                        <button type="submit" class="btn btn-primary" style="flex:1">Save</button>
+                        <button type="button" class="btn btn-ghost" onclick="toggleProfileEdit()">Cancel</button>
+                    </div>
+                </form>
+            </div>
+            <div class="profile-card glass-card" id="passwordChangeCard" style="display:none">
+                <h3>Change Password</h3>
+                <form id="passwordChangeForm">
+                    <div class="form-group"><label>Current Password</label><input type="password" id="currentPassword" required></div>
+                    <div class="form-row-2">
+                        <div class="form-group"><label>New Password</label><input type="password" id="newPassword" required minlength="6"></div>
+                        <div class="form-group"><label>Confirm</label><input type="password" id="confirmNewPassword" required minlength="6"></div>
+                    </div>
+                    <div style="display:flex;gap:.5rem">
+                        <button type="submit" class="btn btn-primary" style="flex:1">Change Password</button>
+                        <button type="button" class="btn btn-ghost" onclick="togglePasswordChange()">Cancel</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Logout Modal -->
+    <div id="logoutModal" class="modal" style="display:none">
+        <div class="modal-content glass-card" style="max-width:380px;text-align:center">
+            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--danger)" stroke-width="1.5" style="margin-bottom:.75rem"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+            <h3>Confirm Logout</h3>
+            <p style="color:var(--text-muted);margin:1rem 0">Are you sure you want to sign out?</p>
+            <div style="display:flex;gap:.5rem">
+                <button class="btn btn-danger" style="flex:1" onclick="confirmLogout()">Logout</button>
+                <button class="btn btn-ghost" style="flex:1" onclick="closeLogoutModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading -->
+    <div id="loadingSpinner" class="loading-overlay" style="display:none">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- FABs -->
+    <!-- sound button moved to sidebar footer via JS -->
+    <div class="fab-help" id="helpBtn" onclick="toggleHelpChat()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3M12 17h.01"/></svg></div>
+    <div class="help-panel glass-card" id="helpPanel" style="display:none">
+        <div class="help-header"><strong>Help & Support</strong><span class="help-close" onclick="toggleHelpChat()">&times;</span></div>
+        <div class="help-body">
+            <p>How can we help?</p>
+            <div class="help-options">
+                <button class="help-option" onclick="helpAction('transfer')">How to transfer funds?</button>
+                <button class="help-option" onclick="helpAction('loan')">How to apply for a loan?</button>
+                <button class="help-option" onclick="helpAction('gold')">How to deposit gold?</button>
+                <button class="help-option" onclick="helpAction('contact')">Contact support</button>
+            </div>
+            <div id="helpResponse" class="help-response"></div>
+        </div>
+    </div>
+
+    <script src="/js/app.js"></script>
+    <script src="/js/i18n.js"></script>
+    <script src="/js/voice.js"></script>
+    <script src="/js/dashboard.js"></script>
+</body>
+</html>

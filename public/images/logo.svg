@@ -1,0 +1,42 @@
+<svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#06b6d4"/>
+      <stop offset="1" stop-color="#8b5cf6"/>
+    </linearGradient>
+    <filter id="sh" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="1" stdDeviation="1.5" flood-color="#0000003a"/>
+    </filter>
+  </defs>
+
+  <!-- Rounded square background with gradient -->
+  <rect width="40" height="40" rx="9" fill="url(#g)" filter="url(#sh)"/>
+
+  <!-- Inner highlight (top-left glow) -->
+  <rect width="40" height="40" rx="9" fill="url(#hl)" opacity="0.18"/>
+  <defs>
+    <linearGradient id="hl" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="white" stop-opacity="0.6"/>
+      <stop offset="0.5" stop-color="white" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Bank Building -->
+
+  <!-- Pediment / triangular roof -->
+  <path d="M20 6.5L4.5 15.5H35.5L20 6.5Z" fill="white"/>
+
+  <!-- Architrave (bar below roof) -->
+  <rect x="4.5" y="15.5" width="31" height="3" fill="white"/>
+
+  <!-- 3 Columns -->
+  <rect x="7"   y="18.5" width="5" height="11.5" rx="1.5" fill="white" opacity="0.92"/>
+  <rect x="17.5" y="18.5" width="5" height="11.5" rx="1.5" fill="white" opacity="0.92"/>
+  <rect x="28"  y="18.5" width="5" height="11.5" rx="1.5" fill="white" opacity="0.92"/>
+
+  <!-- Stylobate (base) -->
+  <rect x="4.5" y="30" width="31" height="3" fill="white"/>
+
+  <!-- Step -->
+  <rect x="2.5" y="33" width="35" height="2.5" rx="1.5" fill="white" opacity="0.6"/>
+</svg>

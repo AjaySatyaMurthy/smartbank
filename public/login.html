@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmartBank - Login</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="auth-page">
+    <div class="bg-grid"></div>
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+
+    <div class="lang-switcher">
+        <select id="langSelect" onchange="loadLanguage(this.value)">
+            <option value="en">EN</option>
+            <option value="te">TE</option>
+            <option value="hi">HI</option>
+        </select>
+    </div>
+
+    <div class="auth-wrapper">
+        <a href="/" class="auth-back">&larr; Back</a>
+        <div class="auth-container glass-card">
+            <div class="auth-header">
+                <div class="bank-logo-badge"><img src="/images/logo.svg" alt="SmartBank" width="40" height="40" style="border-radius:9px"></div>
+                <h1 data-i18n="login.title">Welcome back</h1>
+                <p data-i18n="login.submit">Sign in to your SmartBank account</p>
+            </div>
+
+            <div class="login-tabs">
+                <button class="login-tab active" id="tabOtp" onclick="switchLoginMode('otp')" data-i18n="login.otp_mode">OTP</button>
+                <button class="login-tab" id="tabPassword" onclick="switchLoginMode('password')" data-i18n="login.password_mode">Password</button>
+                <button class="login-tab" id="tabFace" onclick="switchLoginMode('face')" data-i18n="login.face_mode">Face ID</button>
+            </div>
+
+            <!-- OTP Login -->
+            <div id="otpLogin" class="login-mode active">
+                <div class="stepper">
+                    <div class="step active" id="step1"><span class="step-num">1</span><span class="step-text" data-i18n="login.step_mobile">Mobile</span></div>
+                    <div class="step-line"></div>
+                    <div class="step" id="step2"><span class="step-num">2</span><span class="step-text" data-i18n="login.step_otp">OTP</span></div>
+                    <div class="step-line"></div>
+                    <div class="step" id="step3"><span class="step-num">3</span><span class="step-text" data-i18n="login.step_done">Done</span></div>
+                </div>
+                <div class="step-content active" id="stepContent1">
+                    <div class="form-group">
+                        <label data-i18n="login.phone">Phone Number</label>
+                        <input type="tel" id="otpPhone" required placeholder="Enter 10-digit mobile" maxlength="10" data-i18n="login.phone">
+                    </div>
+                    <button class="btn btn-primary" id="getOtpBtn" data-i18n="otp.send">Send OTP</button>
+                </div>
+                <div class="step-content" id="stepContent2">
+                    <p class="otp-info" data-i18n="otp.sent_info">Enter the 6-digit OTP sent to your phone</p>
+                    <div class="otp-boxes">
+                        <input type="text" maxlength="1" class="otp-box" data-index="0" inputmode="numeric">
+                        <input type="text" maxlength="1" class="otp-box" data-index="1" inputmode="numeric">
+                        <input type="text" maxlength="1" class="otp-box" data-index="2" inputmode="numeric">
+                        <input type="text" maxlength="1" class="otp-box" data-index="3" inputmode="numeric">
+                        <input type="text" maxlength="1" class="otp-box" data-index="4" inputmode="numeric">
+                        <input type="text" maxlength="1" class="otp-box" data-index="5" inputmode="numeric">
+                    </div>
+                    <div class="otp-actions">
+                        <button class="btn btn-primary" id="verifyOtpStepBtn" data-i18n="otp.verify">Verify OTP</button>
+                        <button class="btn-link" id="changeNumberBtn" data-i18n="login.change_number">Change number</button>
+                    </div>
+                    <p class="otp-display-note" id="otpNote"></p>
+                </div>
+                <div class="step-content" id="stepContent3">
+                    <div class="success-anim">
+                        <svg width="64" height="64" viewBox="0 0 64 64"><circle cx="32" cy="32" r="30" fill="none" stroke="url(#sg)" stroke-width="3" class="success-circle"/><path d="M20 33l8 8 16-16" fill="none" stroke="url(#sg)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="success-check"/><defs><linearGradient id="sg" x1="0" y1="0" x2="64" y2="64"><stop stop-color="#06b6d4"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs></svg>
+                    </div>
+                    <h3 data-i18n="login.verified">Verified!</h3>
+                    <p style="color:var(--text-muted)" data-i18n="login.redirecting">Redirecting to dashboard...</p>
+                </div>
+            </div>
+
+            <!-- Password Login -->
+            <div id="passwordLogin" class="login-mode">
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label data-i18n="login.phone">Phone Number</label>
+                        <input type="tel" id="phone" required placeholder="Phone Number" data-i18n="login.phone">
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="login.password">Password</label>
+                        <input type="password" id="password" required placeholder="Enter password" data-i18n="login.password">
+                    </div>
+                    <button type="submit" class="btn btn-primary" data-i18n="login.submit">Sign In</button>
+                </form>
+            </div>
+
+            <!-- Face Login -->
+            <div id="faceLogin" class="login-mode">
+                <div class="face-login-container">
+                    <div class="face-circle" id="faceCircle">
+                        <video id="faceVideo" autoplay muted></video>
+                        <div class="face-overlay"></div>
+                    </div>
+                    <p class="face-status" id="faceStatus" data-i18n="login.face_prompt">Position your face in the circle</p>
+                    <button class="btn btn-primary" id="startFaceBtn" style="width:auto;padding:.7rem 2rem" data-i18n="login.start_face">Start Scan</button>
+                    <p class="face-note" data-i18n="login.face_note">Requires camera access. Demo feature.</p>
+                </div>
+            </div>
+
+            <div class="auth-divider"><span>or</span></div>
+            <p class="auth-link"><a href="/register.html" data-i18n="login.register_link">Don't have an account? <strong>Sign up</strong></a></p>
+        </div>
+    </div>
+
+    <script src="/js/app.js"></script>
+    <script src="/js/i18n.js"></script>
+    <script src="/js/voice.js"></script>
+    <script src="/js/auth.js"></script>
+</body>
+</html>
